@@ -20,6 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 .countdown{margin:0 0 25px;padding:15px 10px 12px;border:1px solid #ffd3b54d;border-radius:22px;background:#1a102a65;box-shadow:inset 0 0 25px #ff8bae0b}.countdown p{margin:0 0 11px;font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:var(--gold);font-weight:800}.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.clock div{padding:10px 2px 8px;border:1px solid #ffdb9a34;border-radius:13px;background:linear-gradient(155deg,#ffdfb91c,#e39ad415)}.clock strong{display:block;color:#ffe0a2;font-size:clamp(1.5rem,6.8vw,2.4rem);font-variant-numeric:tabular-nums;line-height:1.05;font-weight:800}.clock span{display:block;font-size:.63rem;margin-top:6px;color:#f6cbdb;letter-spacing:.02em}.countdown .date{margin:10px 0 0;font-size:.68rem;color:#e5bed5;letter-spacing:.08em}.countdown[hidden]{display:none}
 body{background:radial-gradient(ellipse at 18% 0%,#25255d 0,transparent 55%),radial-gradient(ellipse at 95% 90%,#702a63 0,transparent 50%),#101322}main{border-color:#e0bb7255}.eyebrow{letter-spacing:.19em}.riddle{text-align:left;font-family:ui-monospace,monospace;font-size:clamp(.94rem,4vw,1.15rem);line-height:1.75}.cake{font-size:64px}h1 em{font-size:.64em}.feedback{font-family:ui-monospace,monospace}.clock div{background:#ffffff0b}
 .clues{display:grid;gap:9px;margin:12px 0 0;text-align:left}.clues details{border:1px solid #e9c47766;border-radius:13px;background:#121b2c;color:#fff4db;overflow:hidden}.clues summary{padding:14px;cursor:pointer;font-weight:800;color:#ffdf9a;font-size:.95rem;list-style-position:inside}.clues details[open] summary{background:#e9c47716}.clues details p{padding:0 14px 14px;margin:12px 0 0;max-width:none;line-height:1.55;color:#fff4db}.clues details[hidden]{display:none}
+.missionLog{display:grid;gap:10px;margin:20px 0;text-align:left}.mission{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 10px;border:1px solid #e9c47742;border-radius:15px;background:#ffffff09}.mission strong{display:block;color:#ffdf9a;font-size:.95rem}.mission span{display:block;color:#e3cce4;font-size:.73rem;margin-top:5px}.mission b{font-size:.63rem;white-space:nowrap;letter-spacing:.03em;padding:7px;border-radius:8px}.done{background:#163d34;color:#98f0c1}.locked{background:#ffffff10;color:#e6c997}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -27,7 +28,16 @@ body{background:radial-gradient(ellipse at 18% 0%,#25255d 0,transparent 55%),rad
 <div aria-hidden="true" class="balloon b1"></div><div aria-hidden="true" class="balloon b2"></div><div aria-hidden="true" class="balloon b3"></div><div aria-hidden="true" class="balloon b4"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <main>
 <div class="countdown" id="countdown" role="timer" aria-label="Cuenta atrás para el cumpleaños"><p id="clockLabel">Cuenta atrás · Operación 12</p><div class="clock"><div><strong id="days">--</strong><span>Días</span></div><div><strong id="hours">--</strong><span>Horas</span></div><div><strong id="minutes">--</strong><span>Minutos</span></div><div><strong id="seconds">--</strong><span>Segundos</span></div></div><p class="date">12 de diciembre de 2026 · 00:00</p></div>
-<section class="step active" id="welcome">
+<section class="step active" id="dashboard">
+<p class="eyebrow">Operación 12 · Central de inteligencia</p><div class="cake" aria-hidden="true">🏆</div>
+<h1>Operación 12<em>Agente Andrea</em></h1>
+<p>Informe de operaciones: primera recompensa recuperada. Buen trabajo, agente.</p>
+<div class="missionLog"><div class="mission"><div><strong>Expediente 001</strong><span>El objeto oculto · Recompensa recuperada</span></div><b class="done">✓ LOGRADO</b></div><div class="mission"><div><strong>Expediente 002</strong><span>Información todavía clasificada</span></div><b class="locked">🔒 PENDIENTE</b></div></div>
+<p class="small">Misiones completadas: 1 · El número total de recompensas es confidencial.</p>
+<p>Mantente alerta. La cuenta atrás continúa y el Agente X tiene más sorpresas preparadas.</p>
+<button class="secondary" id="archive">Consultar expediente 001</button><p class="small">Agente X · Fin de la transmisión</p>
+</section>
+<section class="step" id="welcome">
 <p class="eyebrow">Operación 12 · Expediente 001</p><div class="cake" aria-hidden="true">🎂</div>
 <h1 id="greeting">Operación 12<em>Agente Andrea</em></h1>
 <p>La celebración oficial comienza el día 12. Sin embargo, se ha adelantado una recompensa. Está oculta en casa. Para recuperarla, tendrás que superar una prueba de ingenio.</p>
@@ -48,7 +58,7 @@ Al parecer, hoy guardo algo más.</p><form id="guessForm"><label for="guess">Int
 <p class="eyebrow">Código correcto · Acceso autorizado</p><div class="cake" aria-hidden="true">🥳</div><h2>¡Recompensa localizada!</h2><p>Tu primer regalo te espera. Ve a buscarlo al lugar que acabas de adivinar.</p><p>El departamento de inteligencia confirma tu deducción. Procede a recuperar el objeto. No es necesario interrogar a nadie.</p>
 <button id="opened">Confirmar recuperación 📦</button></section>
 <section class="step" id="finish">
-<p class="eyebrow">Expediente 001 · Cerrado</p><div class="cake" aria-hidden="true">💖</div><h2 id="finalGreeting">¡Misión superada!</h2><p id="finalMessage">Recompensa 01 recuperada. La cuenta atrás continúa. Las próximas comunicaciones del Agente X podrían contener nuevas sorpresas.</p><button id="again">Más confeti 🎊</button><p class="small">Fin de la transmisión · Agente X</p>
+<p class="eyebrow">Expediente 001 · Cerrado</p><div class="cake" aria-hidden="true">💖</div><h2 id="finalGreeting">¡Misión superada!</h2><p id="finalMessage">Recompensa 01 recuperada. La cuenta atrás continúa. Las próximas comunicaciones del Agente X podrían contener nuevas sorpresas.</p><button id="again">Más confeti 🎊</button><button class="secondary" id="backDashboard">Volver a la central de inteligencia</button><p class="small">Fin de la transmisión · Agente X</p>
 </section>
 <section class="step" id="setup">
 <p class="eyebrow">Preparación de la sorpresa</p><h2>Elige el escondite</h2><p>Este panel es para quien prepara el regalo. Crea un enlace distinto para Andrea.</p>
@@ -80,12 +90,16 @@ for(const [key,value] of Object.entries(places))$("place").add(new Option(value.
 $("place").onchange=()=>{$("custom").hidden=$("place").value!=="otro";$("share").value="";$("copyStatus").textContent=""};
 function link(){let u=new URL(location.href);u.search="";let p=new URLSearchParams();if($("place").value==="otro"){const r=$("customRiddle").value.trim(),a=$("customAnswer").value.trim();if(!r||!a){$("copyStatus").textContent="Escribe una adivinanza y su respuesta.";return null}p.set("r",r);p.set("a",a);p.set("h",$("customHint").value.trim())}else p.set("lugar",$("place").value);u.hash=p.toString();$("share").value=u.href;return u.href}
 $("copy").onclick=async()=>{let u=link();if(!u)return;try{await navigator.clipboard.writeText(u);$("copyStatus").textContent="¡Enlace copiado! Envíalo cuando sea el momento."}catch{$("share").select();$("copyStatus").textContent="Copia el enlace del campo de arriba."}};$("preview").onclick=()=>{let u=link();if(u)location.href=u;location.reload()};
-if(new URLSearchParams(location.search).has("preparar"))show("setup");
+const missionStatus=Object.freeze({"001":"completed","002":"locked"});
+const mode=new URLSearchParams(location.search);
+$("archive").onclick=()=>show("welcome");
+$("backDashboard").onclick=()=>show("dashboard");
+if(mode.has("preparar"))show("setup");else if(mode.has("repetir"))show("welcome");else show("dashboard");
 let canvas=$("confetti"),ctx=canvas.getContext("2d"),particles=[],running=false;function resize(){canvas.width=innerWidth;canvas.height=innerHeight}resize();addEventListener("resize",resize);
 function burst(n){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let colors=["#ff91ba","#ffdb83","#fff3df","#a88cff","#8be6d6"];for(let i=0;i<n;i++)particles.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*17,vy:-Math.random()*15-4,a:Math.random()*6,w:4+Math.random()*6,h:5+Math.random()*9,c:colors[i%colors.length],life:0});if(!running){running=true;requestAnimationFrame(tick)}}
 function tick(){ctx.clearRect(0,0,canvas.width,canvas.height);particles=particles.filter(p=>p.y<innerHeight+30&&p.life<200);for(let p of particles){p.vy+=.19;p.vx*=.995;p.x+=p.vx;p.y+=p.vy;p.a+=.07;p.life++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}if(particles.length)requestAnimationFrame(tick);else running=false}
 const birthday=Date.parse("2026-12-12T00:00:00+01:00");let birthdayReached=false;
-function countdown(){const remaining=Math.max(0,Math.ceil((birthday-Date.now())/1000));const vals=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];["days","hours","minutes","seconds"].forEach((id,i)=>{$(id).textContent=String(vals[i]).padStart(2,"0")});if(remaining===0&&!birthdayReached){birthdayReached=true;$("clockLabel").textContent="¡Operación 12 activada!";$("greeting").innerHTML="¡Feliz cumpleaños,<em>Andrea!</em>";$("welcome").querySelectorAll("p")[1].textContent="Día 12: la celebración oficial ha comenzado. Tu recompensa sigue disponible. ¿Aceptas la misión?";$("finalGreeting").textContent="¡Feliz cumpleaños!";$("finalMessage").textContent="Operación 12 completada. ¡Feliz cumpleaños, agente! Fin de la transmisión.";if(!new URLSearchParams(location.search).has("preparar"))burst(220)}}
+function countdown(){const remaining=Math.max(0,Math.ceil((birthday-Date.now())/1000));const vals=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];["days","hours","minutes","seconds"].forEach((id,i)=>{$(id).textContent=String(vals[i]).padStart(2,"0")});if(remaining===0&&!birthdayReached){birthdayReached=true;$("clockLabel").textContent="¡Operación 12 activada!";$("greeting").innerHTML="¡Feliz cumpleaños,<em>Andrea!</em>";$("dashboard").querySelector("h1").innerHTML="¡Feliz cumpleaños,<em>Agente Andrea</em>!";$("welcome").querySelectorAll("p")[1].textContent="Día 12: la celebración oficial ha comenzado. Tu recompensa sigue disponible. ¿Aceptas la misión?";$("finalGreeting").textContent="¡Feliz cumpleaños!";$("finalMessage").textContent="Operación 12 completada. ¡Feliz cumpleaños, agente! Fin de la transmisión.";if(!new URLSearchParams(location.search).has("preparar"))burst(220)}}
 countdown();setInterval(countdown,250);
 if(!new URLSearchParams(location.search).has("preparar"))burst(100);
 </script>
